@@ -84,7 +84,7 @@ export class UnisonBrainClient {
         this.getClient().write({
           path,
           bodyMd: truncated,
-          kind: meta?.kind === "conversation" ? "log" : "note",
+          kind: meta?.kind === "conversation" ? "log" : "wiki_page",
           tags: [tag, "opencode-memory"],
           visibility: "private",
         }),
