@@ -63,7 +63,7 @@ export class UnisonBrainClient {
 
   /**
    * Write a memory document to the brain.
-   * The path is always under /private/opencode-memories/ keyed by a slug
+   * The path is always under /private/notes/ keyed by a slug
    * derived from the tag and a timestamp so writes never collide.
    */
   async addMemory(
@@ -72,7 +72,7 @@ export class UnisonBrainClient {
     meta?: { kind?: string }
   ): Promise<{ success: true; path: string } | { success: false; error: string }> {
     const slug = `${tag}-${Date.now()}`;
-    const path = `/private/opencode-memories/${slug}.md`;
+    const path = `/private/notes/opencode-${slug}.md`;
     const truncated =
       content.length > MAX_CONTENT_CHARS
         ? content.slice(0, MAX_CONTENT_CHARS) + "\n...[truncated]"
@@ -130,7 +130,7 @@ export class UnisonBrainClient {
     try {
       const docs = await withTimeout(
         this.getClient().list({
-          prefix: "/private/opencode-memories/",
+          prefix: "/private/notes/",
           tags: [tag],
           limit,
         }),
